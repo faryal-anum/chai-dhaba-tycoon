@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chai Dhaba Tycoon — Run the Busiest Dhaba in Town</title>
+<meta name="description" content="A playable chai dhaba management game in your browser: cook masala chai, samosas and parathas, serve customers before their patience runs out, earn tips and grow day by day.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>☕ Chai Dhaba Tycoon</h1>
+    <p class="tagline">Three burners, four seats, ninety seconds of rush. Keep the chai flowing!</p>
+  </header>
+
+  <section class="hud" aria-live="polite">
+    <div class="hud-box"><span class="hud-label" id="day">Day 1</span><strong id="coins">Rs 0</strong><span id="goal">Goal Rs 650</span></div>
+    <div class="hud-box"><span class="hud-label">Time left</span><strong id="timer">90s</strong><span id="best"></span></div>
+    <div class="hud-box"><span class="hud-label">Reputation</span><strong id="hearts">❤️❤️❤️</strong><span id="combo">Combo —</span></div>
+    <div class="hud-box"><span class="hud-label">Tray</span><strong id="tray">empty</strong><span>Stove: <span id="stove">idle</span></span></div>
+  </section>
+
+  <div class="stage">
+    <canvas id="game" width="960" height="540" aria-label="Chai dhaba game canvas"></canvas>
+    <div id="overlay" class="overlay">
+      <h2 id="overlayTitle">Day done</h2>
+      <p id="overlayText"></p>
+      <button id="nextDay" class="primary">Start next day →</button>
+    </div>
+  </div>
+
+  <p id="message" class="message">Welcome to the dhaba!</p>
+
+  <section class="seats" aria-label="Customers">
+    <div class="seat empty" id="seat0">
+      <strong id="seat0Name">Seat 1 — empty</strong>
+      <span id="seat0Order">Waiting for a customer…</span>
+      <div class="patience"><div id="seat0Bar"></div></div>
+      <button id="seat0Serve" disabled>Serve <kbd>Q</kbd></button>
+    </div>
+    <div class="seat empty" id="seat1">
+      <strong id="seat1Name">Seat 2 — empty</strong>
+      <span id="seat1Order">Waiting for a customer…</span>
+      <div class="patience"><div id="seat1Bar"></div></div>
+      <button id="seat1Serve" disabled>Serve <kbd>W</kbd></button>
+    </div>
+    <div class="seat empty" id="seat2">
+      <strong id="seat2Name">Seat 3 — empty</strong>
+      <span id="seat2Order">Waiting for a customer…</span>
+      <div class="patience"><div id="seat2Bar"></div></div>
+      <button id="seat2Serve" disabled>Serve <kbd>E</kbd></button>
+    </div>
+    <div class="seat empty" id="seat3">
+      <strong id="seat3Name">Seat 4 — empty</strong>
+      <span id="seat3Order">Waiting for a customer…</span>
+      <div class="patience"><div id="seat3Bar"></div></div>
+      <button id="seat3Serve" disabled>Serve <kbd>R</kbd></button>
+    </div>
+  </section>
+
+  <section class="menu" aria-label="Cook from the menu">
+    <button data-item="chai">☕ Masala Chai<br><small>Rs 60 · 2.0s · key 1</small></button>
+    <button data-item="samosa">🥟 Samosa<br><small>Rs 50 · 2.6s · key 2</small></button>
+    <button data-item="paratha">🫓 Aloo Paratha<br><small>Rs 150 · 4.2s · key 3</small></button>
+    <button data-item="bun">🍔 Bun Kebab<br><small>Rs 180 · 4.8s · key 4</small></button>
+    <button data-item="pakora">🍟 Pakora Plate<br><small>Rs 120 · 3.4s · key 5</small></button>
+    <button data-item="kashmiri">🌸 Kashmiri Chai<br><small>Rs 200 · 5.2s · key 6</small></button>
+  </section>
+
+  <section class="secondary">
+    <button id="restart">↻ New game</button>
+    <button id="sound">🔊 Sound on</button>
+    <button id="share">📋 Copy my score</button>
+  </section>
+
+  <section class="how">
+    <h2>How to play</h2>
+    <ul>
+      <li>Customers take a seat and show their order in a speech bubble. Their
+          <strong>patience bar</strong> drains — green is happy, red is about to storm off.</li>
+      <li>Cook from the menu (keys <kbd>1</kbd>–<kbd>6</kbd>). Only <strong>three burners</strong>,
+          so plan ahead: chai is fast, Kashmiri chai is slow but pays the most.</li>
+      <li>When everything in an order is on the tray, hit <strong>Serve</strong>
+          (keys <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd>, or tap the customer).
+          Fast service earns <strong>tips up to 40%</strong> and builds a combo bonus.</li>
+      <li>Lose three customers and the shutters come down. Hit the day's goal to
+          restore a heart — every new day is busier, with bigger orders.</li>
+    </ul>
+  </section>
+
+  <footer>An original browser game by Faryal Anum · Software Engineer and Graphic Designer</footer>
+</main>
+<script src="src/game.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
